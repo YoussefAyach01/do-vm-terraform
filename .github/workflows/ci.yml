@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.13.3"
+
+      - name: fmt check
+        run: terraform fmt -check -recursive
+
+      - name: init + validate module
+        working-directory: modules/do-vm
+        run: |
+          terraform init -backend=false
+          terraform validate
+
+      - name: init + validate example
+        working-directory: examples/basic
+        run: |
+          terraform init -backend=false
+          terraform validate
+
+      # Runs against mock_provider, so no DIGITALOCEAN_TOKEN is needed.
+      - name: terraform test
+        working-directory: tests
+        run: |
+          terraform init -backend=false
+          terraform test

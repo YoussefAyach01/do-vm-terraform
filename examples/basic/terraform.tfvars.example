@@ -1,0 +1,4 @@
+do_token              = "dop_v1_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ssh_key_fingerprints  = ["aa:bb:cc:dd:ee:ff:00:11:22:33:44:55:66:77:88:99"]
+allowed_ssh_cidrs     = ["1.2.3.4/32"]
+domain                = null
