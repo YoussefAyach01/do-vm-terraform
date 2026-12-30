@@ -66,9 +66,9 @@ run "rejects_open_ssh_by_forcing_explicit_cidrs" {
   }
 
   assert {
-    condition = anytrue([
+    condition = alltrue([
       for rule in digitalocean_firewall.this.inbound_rule :
-      rule.port_range == "22" && contains(rule.source_addresses, "10.0.0.5/32")
+      toset(rule.source_addresses) == toset(["10.0.0.5/32"]) if rule.port_range == "22"
     ])
     error_message = "SSH rule should use the caller-supplied CIDR, never a wildcard"
   }
